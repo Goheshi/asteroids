@@ -46,7 +46,12 @@ def main():
 
         updatable.update(dt)
 
-        
+        for asteroid_hit in asteroids:
+            for shot in shots:
+                if shot.collides_with(asteroid_hit):
+                    log_event("asteroid_shot")
+                    asteroid_hit.split()
+                    shot.kill()
 
         for asteroid in asteroids:
             if asteroid.collides_with(player):
